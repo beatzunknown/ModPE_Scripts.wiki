@@ -1,3 +1,5 @@
+## GUI Scripting Templates
+### How to create a standard custom UI
 ```
 var GUI;
 
@@ -25,6 +27,7 @@ function newLevel(){
         }
     }}));
 }
+
 function leaveGame(){
     var ctx = com.mojang.minecraftpe.MainActivity.currentMainActivity.get();
     ctx.runOnUiThread(new java.lang.Runnable({ run: function(){
