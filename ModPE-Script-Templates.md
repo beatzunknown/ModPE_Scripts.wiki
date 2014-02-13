@@ -1,5 +1,6 @@
 ## GUI Scripting Templates
-### Custom UI Template:
+If you use any of these templates, please make sure that you use different variables for your layout, buttons and popup windows. The only variable that you may keep as it is "ctx" which is the Minecraft PE activity.
+### Custom UI Setup:
 ```
 var GUI;
 
@@ -14,7 +15,7 @@ function newLevel(){
             button.setText("Button");
             button.setOnClickListener(new android.view.View.OnClickListener({
                 onClick: function(viewarg){
-                    //Your Code
+                    //Your Code;
                 }
             }));
             layout.addView(button);
@@ -38,7 +39,7 @@ function leaveGame(){
     }}));
 }
 ```
-### Custom UI + Menu Template:
+### Custom UI + Menu Setup:
 ```
 var GUI;
 var menu;
@@ -73,7 +74,13 @@ function mainMenu(){
     ctx.runOnUiThread(new java.lang.Runnable({ run: function(){
         try{
             var menuLayout = new android.widget.LinearLayout(ctx);
+            var menuScroll = new android.widget.ScrollView(ctx);
+            var menuLayout1 = new android.widget.LinearLayout(ctx);
             menuLayout.setOrientation(1);
+            menuLayout1.setOrientation(1);
+
+            menuScroll.addView(menuLayout);
+            menuLayout1.addView(menuScroll);
 
             var button = new android.widget.Button(ctx);
             button.setText("Button");
@@ -86,7 +93,7 @@ function mainMenu(){
 
             //Add more buttons in this section
 
-            menu = new android.widget.PopupWindow(menuLayout, ctx.getWindowManager().getDefaultDisplay().getWidth()/2, ctx.getWindowManager().getDefaultDisplay().getHeight());
+            menu = new android.widget.PopupWindow(menuLayout1, ctx.getWindowManager().getDefaultDisplay().getWidth()/2, ctx.getWindowManager().getDefaultDisplay().getHeight());
             menu.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.BLACK));
             menu.showAtLocation(ctx.getWindow().getDecorView(), android.view.Gravity.RIGHT | android.view.Gravity.TOP, 0, 0);
         }catch(error){
@@ -108,4 +115,69 @@ function leaveGame(){
         }
     }}));
 }
+```
+### Standard Custom UI Template:
+```
+var button = new android.widget.Button(ctx);
+button.setText("Button");
+button.setOnClickListener(new android.view.View.OnClickListener({
+    onClick: function(viewarg){
+        //Your Code
+    }
+}));
+layout.addView(button);
+```
+### Custom UI with OnTouchListener Template:
+```
+var active = false;
+var button = new android.widget.Button(ctx);
+button.setText("Button");
+button.setOnTouchListener(new android.view.View.OnTouchListener({
+    onClick: function(v, event){
+        switch(event.getAction()){
+            case 0:
+                active = true;
+                break;
+            case 1:
+                active = false;
+                break;
+        }
+        return true;
+    }
+}));
+layout.addView(button);
+```
+### Checkbox Template:
+```
+var checked = false;
+var button = new android.widget.CheckBox(ctx);
+button.setText("Button");
+button.setChecked(checked);
+button.setOnClickListener(new android.view.View.OnClickListener({
+    onClick: function(viewarg){
+        if(!checked){
+            checked = true;
+        }else{
+            checked = false;
+        }
+    }
+}));
+layout.addView(button);
+```
+### Toggle Button Template:
+```
+var toggled = false;
+var button = new android.widget.ToggleButton(ctx);
+button.setText("Button");
+button.setChecked(toggled);
+button.setOnClickListener(new android.view.View.OnClickListener({
+    onClick: function(viewarg){
+        if(!toggled){
+            toggled = true;
+        }else{
+            toggled = false;
+        }
+    }
+}));
+layout.addView(button);
 ```
