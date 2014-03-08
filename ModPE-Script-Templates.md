@@ -181,6 +181,16 @@ button.setOnClickListener(new android.view.View.OnClickListener({
 }));
 layout.addView(button);
 ```
+### ImageView Template:
+```
+var directory = new android.graphics.BitmapFactory.decodeFile("Your Directory");
+var img = new android.graphics.drawable.BitmapDrawable(directory); 
+var image = new android.widget.ImageView(ctx);
+image.setImageBitmap(img);
+//If you want this image to do something, put your OnClickListener here
+//If you don't want this image to do anything do this:
+yourpopupwindowvariable.setTouchable(false);
+```
 ### AlertDialog.Builder Template
 ```
 function useItem(x,y,z,itemId,blockId,side) {
