@@ -43,6 +43,12 @@ function leaveGame(){
 ```
 var GUI;
 var menu;
+var exitUI;
+
+function dip2px(dips){
+    var ctx = com.mojang.minecraftpe.MainActivity.currentMainActivity.get();
+    return Math.ceil(dips * ctx.getResources().getDisplayMetrics().density);
+}
 
 function newLevel(){
     var ctx = com.mojang.minecraftpe.MainActivity.currentMainActivity.get();
@@ -102,6 +108,32 @@ function mainMenu(){
     }}));
 }
 
+function exit(){
+    var ctx = com.mojang.minecraftpe.MainActivity.currentMainActivity.get();
+    ctx.runOnUiThread(new java.lang.Runnable({ run: function(){
+        try{
+            var xLayout = new android.widget.LinearLayout(ctx);
+			
+            var xButton = new android.widget.Button(ctx);
+            xButton.setText("x");
+            xButton.setTextColor(android.graphics.Color.WHITE);
+            xButton.setOnClickListener(new android.view.View.OnClickListener({
+                onClick: function(viewarg){
+                    exitUI.dismiss();
+                    menu.dismiss();
+                }
+            }));
+            xLayout.addView(xButton);
+			
+            exitUI = new android.widget.PopupWindow(xLayout, dip2px(40), dip2px(40));
+            exitUI.setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT));
+            exitUI.showAtLocation(ctx.getWindow().getDecorView(), android.view.Gravity.RIGHT | android.view.Gravity.TOP, 0, 0);
+        }catch(exception){
+            print(exception);
+        }
+    }}));
+}
+
 function leaveGame(){
     var ctx = com.mojang.minecraftpe.MainActivity.currentMainActivity.get();
     ctx.runOnUiThread(new java.lang.Runnable({ run: function(){
@@ -112,6 +144,10 @@ function leaveGame(){
         if(menu != null){
             menu.dismiss();
             menu = null;
+        }
+        if(exitUI != null){
+            exitUI.dismiss();
+            exitUI = null;
         }
     }}));
 }
