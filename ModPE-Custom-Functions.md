@@ -2,7 +2,7 @@
 ### Player.addHealth
 ```javascript
 function Player.addHealth(amount){
-    Player.setHealth(Entity.getHealth(getPlayerEnt()) + amount);
+    Entity.setHealth(getPlayerEnt(), Entity.getHealth(getPlayerEnt()) + amount);
 }
 ```
 * This function adds the specified health to the player's current health.
@@ -12,7 +12,7 @@ Example: `Player.addHealth(5);`
 ### Player.removeHealth
 ```javascript
 function Player.removeHealth(amount){
-    Player.setHealth(Entity.getHealth(getPlayerEnt()) - amount);
+    Entity.setHealth(getPlayerEnt(), Entity.getHealth(getPlayerEnt()) - amount);
 }
 ```
 * This function acts like `Player.addHealth`, but it removes the specified health from the player instead of adding it
