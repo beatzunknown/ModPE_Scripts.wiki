@@ -269,7 +269,7 @@ var dialog = alert.create();
 dialog.show();
       
 ```
-###
+### Switch Button UI Template
 ```
 var switched = false;
 var button = new android.widget.Switch(ctx); button.setText("Button"); 
