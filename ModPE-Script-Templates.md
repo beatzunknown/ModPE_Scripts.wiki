@@ -269,3 +269,21 @@ var dialog = alert.create();
 dialog.show();
       
 ```
+###
+```
+var switched = false;
+var button = new android.widget.Switch(ctx); button.setText("Button"); 
+button.setChecked(switched); 
+button.setOnClickListener(new android.view.View.OnClickListener({ onClick: function(viewarg){ 
+if(!switched){ 
+switched = true; 
+
+}else{ 
+switched = false; 
+
+} 
+} 
+})); 
+layout.addView(button);
+
+```
