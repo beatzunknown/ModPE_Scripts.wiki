@@ -282,6 +282,7 @@ switched = true;
 }else{ 
 switched = false; 
 
+}
 } 
 })); 
 layout.addView(button);
