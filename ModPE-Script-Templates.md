@@ -269,7 +269,7 @@ var dialog = alert.create();
 dialog.show();
       
 ```
-### Switch UI Template
+### Switch Template
 ```
 var switched = false;
 var button = new android.widget.Switch(ctx);
@@ -290,7 +290,7 @@ button.setChecked(switched);
 layout.addView(button);
 
 ```
-# Seekbar UI Template
+# Seekbar Template
 ```
 var sbpProgress = 0;
 var sbp = new android.widget.SeekBar(ctx);
@@ -320,23 +320,16 @@ if(sbpProgress==3)
 });
 layout.addView(sbp);
 ```
-# ProgressBar UI Template
+# ProgressBar Template
 ```
 var bar = new android.widget.ProgressBar(ctx, null, android.R.attr.progressBarStyleHorizontal);
 bar.setMax(100);
 bar.setProgress(75);
 layout.addView(bar);
 ```
-# ImageView UI Template
+# EditText Template
 ```
-var directory = new android.graphics.BitmapFactory.decodeFile("/sdcard/image.png");
-var img = new android.graphics.drawable.BitmapDrawable(directory);
-var image = new android.widget.ImageView(ctx);
-image.setImageBitmap(directory);
-image.setOnClickListener(new android.view.View.OnClickListener(){
-onClick: function(viewarg){
-//Your Code;
-}
-});
-layout.addView(image);
+var code = new android.widget.EditText(ctx);
+code.setHint("//Your text");
+layout.addView(code);
 ```
