@@ -273,16 +273,16 @@ dialog.show();
 ```
 var switched = false;
 var button = new android.widget.Switch(ctx);
-button.setText('Button');
+button.setText("Button");
 button.setChecked(switched);
 button.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener({
 onCheckedChanged: function(){
 if(!switched){
 switched = true;
-
+//Your Code;
 }else{
 switched = false;
-
+//Your Code;
 }
 button.setChecked(switched);
 }
@@ -302,19 +302,19 @@ onStopTrackingTouch: function(view)
 sbpProgress = sbp.getProgress();
 if(sbpProgress==0)
 {
-//(0/3)
+//Your Code (0/3)
 }
 if(sbpProgress==1)
 {
-//(1/3)
+//Your Code (1/3)
 }
 if(sbpProgress==2)
 {
-//(2/3)
+//Your Code (2/3)
 }
 if(sbpProgress==3)
 {
-//(3/3)
+//Your Code (3/3)
 }
 }
 });
@@ -329,13 +329,13 @@ layout.addView(bar);
 ```
 # ImageView UI Template
 ```
-var directory = new android.graphics.BitmapFactory.decodeFile('/sdcard/image.png');
+var directory = new android.graphics.BitmapFactory.decodeFile("/sdcard/image.png");
 var img = new android.graphics.drawable.BitmapDrawable(directory);
 var image = new android.widget.ImageView(ctx);
 image.setImageBitmap(directory);
 image.setOnClickListener(new android.view.View.OnClickListener(){
 onClick: function(viewarg){
-//...
+//Your Code;
 }
 });
 layout.addView(image);
