@@ -272,19 +272,71 @@ dialog.show();
 ### Switch UI Template
 ```
 var switched = false;
-var button = new android.widget.Switch(ctx); 
-button.setText("Button"); 
-button.setChecked(switched); 
-button.setOnClickListener(new android.view.View.OnClickListener({ onClick: function(viewarg){ 
-if(!switched){ 
-switched = true; 
+var button = new android.widget.Switch(ctx);
+button.setText('Button');
+button.setChecked(switched);
+button.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener({
+onCheckedChanged: function(){
+if(!switched){
+switched = true;
 
-}else{ 
-switched = false; 
+}else{
+switched = false;
 
 }
-} 
-})); 
+button.setChecked(switched);
+}
+}));
 layout.addView(button);
 
+```
+# Seekbar UI Template
+```
+var sbpProgress = 0;
+var sbp = new android.widget.SeekBar(ctx);
+sbp.setMax(3);
+sbp.setProgress(sbpProgress);
+sbp.setOnSeekBarChangeListener(new android.widget.SeekBar.OnSeekBarChangeListener() {
+onStopTrackingTouch: function(view)
+{
+sbpProgress = sbp.getProgress();
+if(sbpProgress==0)
+{
+//(0/3)
+}
+if(sbpProgress==1)
+{
+//(1/3)
+}
+if(sbpProgress==2)
+{
+//(2/3)
+}
+if(sbpProgress==3)
+{
+//(3/3)
+}
+}
+});
+layout.addView(sbp);
+```
+# ProgressBar UI Template
+```
+var bar = new android.widget.ProgressBar(ctx, null, android.R.attr.progressBarStyleHorizontal);
+bar.setMax(100);
+bar.setProgress(75);
+layout.addView(bar);
+```
+# ImageView UI Template
+```
+var directory = new android.graphics.BitmapFactory.decodeFile('/sdcard/image.png');
+var img = new android.graphics.drawable.BitmapDrawable(directory);
+var image = new android.widget.ImageView(ctx);
+image.setImageBitmap(directory);
+image.setOnClickListener(new android.view.View.OnClickListener(){
+onClick: function(viewarg){
+//...
+}
+});
+layout.addView(image);
 ```
